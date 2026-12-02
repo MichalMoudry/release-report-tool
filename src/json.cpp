@@ -1,9 +1,12 @@
 #include "json.hpp"
 
+#include <fstream>
 #include <nlohmann/json.hpp>
 
 std::unique_ptr<Config::Config> Json::config_from_json(
-  const nlohmann::json &json) noexcept {
+  std::ifstream& stream) noexcept {
+  auto json {nlohmann::json::parse(stream)};
+
   return std::make_unique<Config::Config>(
     json["url"].get<std::string>(),
     json["accessToken"].get<std::string>(),

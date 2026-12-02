@@ -3,7 +3,6 @@
 #include <future>
 #include <memory>
 #include <print>
-#include <nlohmann/json.hpp>
 #include <thread>
 
 #include "config/cmd_args.hpp"
@@ -37,7 +36,7 @@ int main(int argc, char* argv[]) {
 
   std::unique_ptr<Config::Config> config = nullptr;
   try {
-    config = Json::config_from_json(nlohmann::json::parse(file_input));
+    config = Json::config_from_json(file_input);
   } catch (const std::exception& e) {
     std::println("[Error] Failed to parse config, reason:\n{}", e.what());
     file_input.close();
