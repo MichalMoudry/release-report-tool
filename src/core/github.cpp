@@ -31,7 +31,20 @@ get_client_headers(std::string token) noexcept {
 
 std::vector<Repository::ReleaseData> GitHubDataFetcher::get_release_data(
   const Config::Config& cfg) const {
-  return {};
+  return {
+    {
+      .id=0,
+      .approvers={"user 1", "user 2"},
+      .created_at="2026-01-01",
+      .updated_at="2026-01-01"
+    },
+    {
+      .id=2,
+      .approvers={"user 1"},
+      .created_at="2026-01-01",
+      .updated_at="2026-01-01"
+    }
+  };
 }
 
 }

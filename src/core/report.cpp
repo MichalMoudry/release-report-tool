@@ -1,7 +1,4 @@
 #include "report.hpp"
-#include "repository.hpp"
-
-#include <memory>
 
 namespace Report {
 
@@ -15,8 +12,8 @@ std::ostream& operator<<(std::ostream& os, Report::Format format) noexcept {
 
 void generate(
   std::stop_token st,
+  Repository::Type repo_type,
   std::promise<Result> &promise,
-  const Repository::IDataProvider& data_provider,
   Format fmt,
   std::unique_ptr<Config::Config> cfg) {
   if (!st.stop_requested()) {
@@ -28,7 +25,8 @@ void generate(
         promise.set_value(Report::Result::Undetermined);
         break;
     }*/
-    auto release_data {data_provider.get_release_data(*cfg)};
+    //auto release_data {data_provider.get_release_data(*cfg)};
+    //Exporter::export_report(fmt, release_data);
   }
 }
 

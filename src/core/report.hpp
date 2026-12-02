@@ -3,6 +3,7 @@
 
 #include "../config/config.hpp"
 #include "repository.hpp"
+
 #include <future>
 #include <iostream>
 #include <memory>
@@ -17,8 +18,8 @@ std::ostream& operator<<(std::ostream& os, Format format) noexcept;
 
 void generate(
   std::stop_token st,
-  std::promise<Result>& promise,
   Repository::Type repo_type,
+  std::promise<Result>& promise,
   Format fmt,
   std::unique_ptr<Config::Config> cfg
 );

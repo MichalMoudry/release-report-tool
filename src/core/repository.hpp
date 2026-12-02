@@ -1,8 +1,6 @@
 #ifndef _REPOSITORY_H_
 #define _REPOSITORY_H_
 
-#include <memory>
-#include <optional>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -42,10 +40,6 @@ public:
     const Config::Config& cfg
   ) const = 0;
 };
-
-std::optional<std::unique_ptr<IDataProvider>> construct_data_provider(
-  Type repo_type
-) noexcept;
 
 }
 

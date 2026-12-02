@@ -45,8 +45,8 @@ int main(int argc, char* argv[]) {
   }
   config->pretty_print();
 
-  Repository::Type repo_type {Repository::from_url(config->get_url())};
-  if (repo_type == Repository::Unknown) {
+  Repository::Type repository_type {Repository::from_url(config->get_url())};
+  if (repository_type == Repository::Unknown) {
     std::println("[Error] Couldn't detect a repository from URL");
     file_input.close();
     return 1;
@@ -61,8 +61,8 @@ int main(int argc, char* argv[]) {
   std::println("Creating the report...");
   std::jthread report_thread {
     Report::generate,
+    repository_type,
     std::ref(report_result_promise),
-    repo_type,
     report_format,
     std::move(config)
   };
