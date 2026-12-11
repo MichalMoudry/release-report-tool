@@ -1,17 +1,21 @@
 # release-report-tool
-A command-line tool for generating reports about project's releases.
+A command-line tool for generating reports about project's releases. Currently,
+only supports a mono-repo project.
 
 ## Usage
 ```shell
-rrt -c <config> -f [Console|HTML]
+rrt create -c <config> -f [Console|HTML]
 ```
-### Examle
+### Example
 ```shell
-rrt -c ./config.json -f HTML
+rrt create -c ./config.json -f HTML
 ```
 
 ## Currently supported providers
-- GitHub
+The following table shows a list of supported providers and their APIs.
+| Provider name | Supported API versions |
+|---------------|------------------------|
+| GitHub        | ...                    |
 
 ## Configuration file description
 This section contains details fields used within the configuration file.
@@ -25,10 +29,14 @@ This section contains details fields used within the configuration file.
 ### Config file example
 ```json
 {
-    "url": "https://github.com/MichalMoudry/release-report-tool",
-    "accessToken": "",
-    "environment": "",
-    "startDate": "",
-    "numberOfMonths": 0
+  "url": "https://github.com/MichalMoudry/release-report-tool",
+  "accessToken": "",
+  "environment": "",
+  "startDate": "",
+  "numberOfMonths": 0
 }
 ```
+
+## Future development
+- Support for pulling release data from additional sources (e.g. Jira)
+- Multi-repository project support

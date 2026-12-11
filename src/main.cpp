@@ -8,9 +8,8 @@
 
 #include "config/cmd_args.hpp"
 #include "config/config.hpp"
+#include "core/report.hpp"
 #include "json.hpp"
-#include "report.hpp"
-#include "core/repository.hpp"
 #include "stopwatch.hpp"
 
 int main(int argc, char* argv[]) {
@@ -43,25 +42,22 @@ int main(int argc, char* argv[]) {
     file_input.close();
     return 1;
   }
-  config->pretty_print();
-
-  Repository::Type repository_type {Repository::from_url(config->get_url())};
-  if (repository_type == Repository::Unknown) {
-    std::println("[Error] Couldn't detect a repository from URL");
+  /*if (config == nullptr || !config->is_valid()) {
+    std::println("[Error] The configuration is null or isn't valid");
     file_input.close();
     return 1;
-  }
+  }*/
 
   file_input.close();
+  config->pretty_print();
 
   std::promise<Report::Result> report_result_promise;
   auto rr_future{report_result_promise.get_future()};
-
   Stopwatch sw {Stopwatch::StartNew()};
+
   std::println("Creating the report...");
   std::jthread report_thread {
     Report::generate,
-    repository_type,
     std::ref(report_result_promise),
     report_format,
     std::move(config)

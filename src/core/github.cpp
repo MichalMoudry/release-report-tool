@@ -29,7 +29,7 @@ get_client_headers(std::string token) noexcept {
   };
 }
 
-std::vector<Repository::ReleaseData> GitHubDataFetcher::get_release_data(
+/*std::vector<Repository::ReleaseData> GitHubDataFetcher::get_release_data(
   const Config::Config& cfg) const {
   return {
     {
@@ -45,6 +45,6 @@ std::vector<Repository::ReleaseData> GitHubDataFetcher::get_release_data(
       .updated_at="2026-01-01"
     }
   };
-}
+}*/
 
 }

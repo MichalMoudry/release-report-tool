@@ -2,7 +2,6 @@
 #define _REPORT_H_
 
 #include "../config/config.hpp"
-#include "repository.hpp"
 
 #include <future>
 #include <iostream>
@@ -18,7 +17,6 @@ std::ostream& operator<<(std::ostream& os, Format format) noexcept;
 
 void generate(
   std::stop_token st,
-  Repository::Type repo_type,
   std::promise<Result>& promise,
   Format fmt,
   std::unique_ptr<Config::Config> cfg
