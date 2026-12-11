@@ -40,7 +40,7 @@ u_int64_t Config::get_month_count() const noexcept {
 
 // Prints a configuration line, and truncates it if needed.
 void print_config_line(
-  const std::string&& header,
+  const std::string_view header,
   const std::string_view data) noexcept {
   std::cout
     << "| " << std::setw(CONFIG_ITEM_HEADER_LEN) << header;
