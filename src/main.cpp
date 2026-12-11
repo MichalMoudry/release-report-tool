@@ -53,7 +53,7 @@ int main(int argc, char* argv[]) {
 
   std::promise<Report::Result> report_result_promise;
   auto rr_future{report_result_promise.get_future()};
-  Stopwatch sw {Stopwatch::StartNew()};
+  Stopwatch sw {true};
 
   std::println("Creating the report...");
   std::jthread report_thread {
