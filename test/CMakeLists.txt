@@ -2,6 +2,7 @@ add_executable(ReleaseReportToolTests)
 target_sources(ReleaseReportToolTests
   PRIVATE
     ../src/core/report.cpp
+    ../src/config/config.cpp
     ../src/config/cmd_args.cpp
     cmd_args_tests.cpp
     tests.cpp

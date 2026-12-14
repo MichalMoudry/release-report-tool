@@ -1,12 +1,13 @@
 #ifndef _REPORT_H_
 #define _REPORT_H_
 
-#include "../config/config.hpp"
-
 #include <future>
 #include <iostream>
 #include <memory>
 #include <stop_token>
+
+#include "repository.hpp"
+#include "../config/config.hpp"
 
 namespace Report {
 

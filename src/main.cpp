@@ -1,10 +1,12 @@
 #include <exception>
 #include <fstream>
+#include <functional>
 #include <future>
 #include <memory>
 #include <print>
 #include <nlohmann/json.hpp>
 #include <thread>
+#include <utility>
 
 #include "config/cmd_args.hpp"
 #include "config/config.hpp"
@@ -12,9 +14,41 @@
 #include "json.hpp"
 #include "stopwatch.hpp"
 
-int main(int argc, char* argv[]) {
-  CmdArgs args {argc, argv};
+int help();
+int version();
+int create_report(const Cmd::CmdArgs& args);
 
+int main(int argc, char* argv[]) {
+  Cmd::CmdArgs args {argc, argv};
+
+  switch (args.get_cmd_type()) {
+    case Cmd::CommandType::Help:
+      return help();
+    case Cmd::CommandType::Version:
+      return version();
+    case Cmd::CommandType::CreateReport:
+      return create_report(args);
+    default:
+      std::println("[Error] Unknown command");
+      return 1;
+  }
+}
+
+int help() {
+  const char* help {
+    "Usage: rrt [command] [options]\n"
+    "Commands:\n"
+  };
+  std::println("{}", help);
+  return 0;
+}
+
+int version() {
+  std::println("{}", Config::Version);
+  return 0;
+}
+
+int create_report(const Cmd::CmdArgs& args) {
   auto config_file_path {args.get_config_path()};
   // TODO: add config file path length validation
   if (!config_file_path.has_value()) {
@@ -42,17 +76,17 @@ int main(int argc, char* argv[]) {
     file_input.close();
     return 1;
   }
-  /*if (config == nullptr || !config->is_valid()) {
+  if (config == nullptr) { // || !config->is_valid()
     std::println("[Error] The configuration is null or isn't valid");
     file_input.close();
     return 1;
-  }*/
+  }
 
   file_input.close();
   config->pretty_print();
 
   std::promise<Report::Result> report_result_promise;
-  auto rr_future{report_result_promise.get_future()};
+  std::future<Report::Result> rr_future {report_result_promise.get_future()};
   Stopwatch sw {true};
 
   std::println("Creating the report...");

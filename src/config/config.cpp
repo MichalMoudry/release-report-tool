@@ -32,7 +32,9 @@ std::string_view Config::get_url() const noexcept { return m_url; }
 
 std::string_view Config::get_env() const noexcept { return m_env; }
 
-instant Config::get_start_date() const noexcept { return m_start_date; }
+std::chrono::time_point<std::chrono::system_clock> Config::get_start_date() const noexcept {
+  return m_start_date;
+}
 
 u_int64_t Config::get_month_count() const noexcept {
   return m_number_of_months;

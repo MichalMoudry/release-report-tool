@@ -25,7 +25,6 @@ target_sources(core
   PRIVATE
     src/core/report.cpp
     src/core/repository.cpp
-    src/core/github.cpp
   PUBLIC
     FILE_SET HEADERS
     BASE_DIRS
@@ -33,7 +32,6 @@ target_sources(core
     FILES
       src/core/report.hpp
       src/core/repository.hpp
-      src/core/github.hpp
 )
 
 add_executable(rrt)
