@@ -1,7 +1,9 @@
 #ifndef _REPOSITORY_H_
 #define _REPOSITORY_H_
 
+#include <memory>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "../config/config.hpp"
@@ -21,14 +23,20 @@ struct ReleaseData final {
   std::string updated_at;
 };
 
-class IDataFetcher {
+class IDataProvider {
 public:
-  virtual ~IDataFetcher() {};
+  virtual ~IDataProvider() {};
 //  virtual std::unordered_map<std::string, std::string> get_request_headers()
 //    = 0;
   virtual std::vector<ReleaseData> get_release_data(const Config::Config& cfg)
     = 0;
 };
+
+/*
+A function for initialising a data provider for release data.
+@author Michal Moudrý
+*/
+std::unique_ptr<IDataProvider> init_data_provider(std::string_view url);
 
 }
 

@@ -14,16 +14,16 @@ void generate(
   std::stop_token st,
   std::promise<Result> &promise,
   Format fmt,
-  std::unique_ptr<Config::Config> cfg) {
-  if (!st.stop_requested()) {
+  const Repository::IDataProvider* const data_provider) {
+  /*if (!st.stop_requested()) {
     auto url {cfg->get_url()};
-    std::unique_ptr<Repository::IDataFetcher> data_fetcher {nullptr};
+    std::unique_ptr<Repository::IDataProvider> data_fetcher {nullptr};
     if (url.contains("github")) {
-      //data_fetcher = 
+      data_fetcher = std::make_unique<GitHub::DataProvider>();
     }
 
     promise.set_value(Result::Undetermined);
-  }
+  }*/
 }
 
 }

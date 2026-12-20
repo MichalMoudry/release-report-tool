@@ -6,12 +6,12 @@
 #include <print>
 #include <nlohmann/json.hpp>
 #include <thread>
-#include <utility>
 
 #include "config/cmd_args.hpp"
 #include "config/config.hpp"
 #include "core/report.hpp"
 #include "json.hpp"
+#include "repository.hpp"
 #include "stopwatch.hpp"
 
 int help();
@@ -94,7 +94,7 @@ int create_report(const Cmd::CmdArgs& args) {
     Report::generate,
     std::ref(report_result_promise),
     report_format,
-    std::move(config)
+    Repository::init_data_provider(config->get_url()).get()
   };
 
   rr_future.get();

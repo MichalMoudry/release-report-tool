@@ -3,11 +3,9 @@
 
 #include <future>
 #include <iostream>
-#include <memory>
 #include <stop_token>
 
 #include "repository.hpp"
-#include "../config/config.hpp"
 
 namespace Report {
 
@@ -20,7 +18,7 @@ void generate(
   std::stop_token st,
   std::promise<Result>& promise,
   Format fmt,
-  std::unique_ptr<Config::Config> cfg
+  const Repository::IDataProvider* const data_provider
 );
 
 }

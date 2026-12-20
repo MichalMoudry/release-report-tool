@@ -28,6 +28,10 @@ Config::Config(
   m_start_date = std::chrono::system_clock::from_time_t(std::mktime(&t));
 }
 
+/*
+A getter method for obtaining a target URL.
+@author Michal Moudrý
+*/
 std::string_view Config::get_url() const noexcept { return m_url; }
 
 std::string_view Config::get_env() const noexcept { return m_env; }
