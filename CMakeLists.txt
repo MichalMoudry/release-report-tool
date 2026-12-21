@@ -20,6 +20,19 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(json httplib)
 
+add_library(util)
+target_sources(util
+  PRIVATE
+    src/util/http.cpp
+  PUBLIC
+    FILE_SET HEADERS
+    BASE_DIRS
+      src/util
+    FILES
+      src/util/http.hpp
+)
+target_link_libraries(util PRIVATE httplib)
+
 add_library(core)
 target_sources(core
   PRIVATE
@@ -35,18 +48,18 @@ target_sources(core
       src/core/repository.hpp
       src/core/github.hpp
 )
+target_link_libraries(core PUBLIC util)
 
 add_executable(rrt)
 target_sources(rrt
   PRIVATE
     src/main.cpp
-    src/client.cpp
     src/stopwatch.cpp
     src/json.cpp
     src/config/cmd_args.cpp
     src/config/config.cpp
 )
-target_link_libraries(rrt PRIVATE nlohmann_json::nlohmann_json httplib core)
+target_link_libraries(rrt PRIVATE nlohmann_json::nlohmann_json core)
 
 if(
   (CMAKE_CXX_COMPILER_ID STREQUAL "MSVC") OR
