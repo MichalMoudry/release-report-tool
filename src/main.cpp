@@ -38,6 +38,11 @@ int help() {
   const char* help {
     "Usage: rrt [command] [options]\n"
     "Commands:\n"
+    "  create           \n"
+    "  help             Prints\n"
+    "  version          \n"
+    "General options:\n"
+    "  --help           Print command specific usage"
   };
   std::println("{}", help);
   return 0;

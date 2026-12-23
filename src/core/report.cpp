@@ -15,6 +15,7 @@ void generate(
   std::promise<Result> &promise,
   Format fmt,
   const Repository::IDataProvider* const data_provider) {
+  promise.set_value(Result::Undetermined);
   /*if (!st.stop_requested()) {
     auto url {cfg->get_url()};
     std::unique_ptr<Repository::IDataProvider> data_fetcher {nullptr};

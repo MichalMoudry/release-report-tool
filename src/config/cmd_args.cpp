@@ -1,6 +1,7 @@
 #include "cmd_args.hpp"
 
 #include <optional>
+#include <stdexcept>
 
 namespace Cmd {
 
@@ -8,8 +9,8 @@ CmdArgs::CmdArgs(int argc, char* argv []) :
   m_config_path{std::nullopt},
   m_format{Report::Format::Unknown},
   m_cmd_type{CommandType::Unknown} {
-  if (argc < 1) {
-    return;
+  if (argc <= 1) {
+    throw std::domain_error {"Invalid number of arguments"};
   }
 
   // Parse which command is specified by the user

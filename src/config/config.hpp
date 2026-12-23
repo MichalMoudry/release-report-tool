@@ -9,7 +9,7 @@
 namespace Config {
 
 // App's current version.
-const std::string_view Version {"0.0.1"};
+constexpr std::string_view Version {"0.0.1"};
 
 /*
 A class containing configuration data needed to generate a release report.
